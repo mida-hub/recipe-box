@@ -15,3 +15,13 @@ resource "google_storage_bucket" "cloudbuild_source" {
     }
   }
 }
+
+resource "google_storage_bucket" "firestore_backup" {
+  project       = var.project_id
+  name          = "firestore-backup-${var.project_id}" # Must be globally unique
+  location      = "ASIA-NORTHEAST1"
+  storage_class = "STANDARD"
+
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+}

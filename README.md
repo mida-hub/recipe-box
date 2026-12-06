@@ -121,6 +121,29 @@ npm run deploy
 
 ---
 
+## バックアップ・リストア (Firestore)
+
+バックアップ用の GCS バケット (`gs://firestore-backup-recipe-box-474414`) は Terraform (`terraform/gcs.tf`) で管理しています。
+
+### バックアップの実行
+```bash
+./backup-firestore.sh
+```
+実行日時ごとのディレクトリ (`gs://firestore-backup-recipe-box-474414/<YYYYMMDD-HHMMSS>`) にエクスポートされます。
+
+### バックアップ一覧の確認
+```bash
+gcloud storage ls gs://firestore-backup-recipe-box-474414/
+```
+
+### リストア (復元)
+```bash
+gcloud firestore import gs://firestore-backup-recipe-box-474414/<YYYYMMDD-HHMMSS> \
+  --project=recipe-box-474414
+```
+
+---
+
 ## トラブルシューティング
 
 ### デプロイ時に `Assertion failed: resolving hosting target...` が出る場合
